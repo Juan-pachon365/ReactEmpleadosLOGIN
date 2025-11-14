@@ -2,18 +2,18 @@ const express = require('express');
 const router = express.Router();
 const db = require('../config/database');
 
-// LOGIN PRIMERO
-router.post('/login', (req, res) => {
-  const { email, telefono } = req.body;
-  db.query(
-    'SELECT * FROM usuarios WHERE email = ? AND telefono = ?',
-    [email, telefono],
-    (err, results) => {
-      if (err) return res.status(500).json(err);
-      if (results.length > 0) {
-        res.json({ success: true, user: results[0] });
-      } else {
-        res.status(401).json({ success: false, message: 'Email o teléfono incorrectos' });
+// LOGIN 
+router.post('/login', (req, res) => { // ruta POST para /login; recibe objeto de petición y respuesta
+  const { email, telefono } = req.body; // extrae email y telefono del cuerpo de la petición
+  db.query( // inicia una consulta a la base de datos
+    'SELECT * FROM usuarios WHERE email = ? AND telefono = ?', // consulta SQL parametrizada para buscar usuario por email y teléfono
+    [email, telefono], // parámetros que sustituyen los ? en la consulta (protege contra SQL injection)
+    (err, results) => { // callback que maneja error o resultados de la consulta
+      if (err) return res.status(500).json(err); // si hay error, responde 500 con el error
+      if (results.length > 0) { // si se encontró al menos un usuario
+        res.json({ success: true, user: results[0] }); // responde con éxito y datos del primer usuario encontrado
+      } else { // si no se encontraron resultados
+        res.status(401).json({ success: false, message: 'Email o teléfono incorrectos' }); // responde 401 con mensaje de credenciales inválidas
       }
     }
   );

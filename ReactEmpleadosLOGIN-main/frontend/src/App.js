@@ -10,7 +10,6 @@ function App() {
   if (!usuario) {
     return (
       <div>
-        <h1>React + MySQL Example</h1>
         <Login onLogin={setUsuario} />
       </div>
     );
